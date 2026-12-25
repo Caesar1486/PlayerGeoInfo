@@ -1,2 +1,42 @@
-# PlayerGeoInfo
-轻量适配 Nukkit-MOT 的玩家 IP 归属地查询插件。玩家进服瞬间自动解析IP信息，在服务端后台打印玩家属地、网络运营商，助力服务器风控与玩家管理。 支持离线本地IP库（免外网）与在线API双模式，自带IP掩码隐私保护，自动隐匿部分IP字段，兼顾管理需求与用户隐私。 插件功能全部可配置，支持开关提示、切换查询模式、手动查询任意IP、配置热重载。纯轻量化设计，无冗余功能、无前置依赖，零性能消耗。 严格合规设计：不获取、不存储用户手机号，仅解析公开IP属地信息，完全符合服务器运营规范。
+# 'PlayerGeoInfo
+
+下载：[PlayerGeoInfo-1.0.2.zip](https://github.com/Caesar1486/PlayerGeoInfo/releases/latest)
+
+适用核心：Nukkit-MOT 2026-12-25 快照（api 1.0.9）
+
+## 功能
+- 玩家进服时在后台打印 IP 归属地（省/市/运营商）
+- 离线本地库与在线 API 双模式，支持 IP 掩码
+
+## 命令
+| 命令 | 说明 |
+|---|---|
+| `/geoinfo help` | 查看帮助 |
+| `/geoinfo reload` | 重载配置 |
+| `/geoinfo query <IP>` | 手动查询指定 IP |
+
+权限：`geoinfo.use`（默认 true）、`geoinfo.admin`（默认 OP）
+
+## 配置
+`enable`、`mode`（offline / api）、`show-ip-mask`、`print-to-console`、`api-url`
+
+## 安装
+1. 把 `PlayerGeoInfo-1.0.2.jar` 放进 `plugins/`
+2. 重启，日志出现 `Enabling PlayerGeoInfo v1.0.2`
+3. 选 `offline` 或 `api` 模式后重启
+
+## 更新记录
+
+### 1.0.2
+1. 适配 Nukkit-MOT 2026-12-25 快照（git-9f7f41f），重新编译并通过服务端启动验证
+
+### 1.0.1
+1. 离线库优先，离线未命中才走 API
+2. API 连接/读取超时压到 2 秒，结果缓存 10 分钟，缓存上限 4096
+3. README 明确说明 `api` 模式会把完整 IP 上报给第三方
+4. 归属地查询改为强制异步执行，玩家进服不再因查询阻塞主线程
+5. 离线库/API 查询失败会写入后台日志，不再静默失败
+
+## 已知限制
+- **`api` 模式会把完整玩家 IP 发送给第三方服务**（默认 ip-api.com），涉及隐私合规请自行评估
+- 离线库需自行更新，库过旧会导致新 IP 段查不到
